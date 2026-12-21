@@ -4,8 +4,8 @@
   "description": "Sahood's professional portfolio and CV - Software Developer",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#eef3f7",
-  "theme_color": "#14213f",
+  "background_color": "#d9d9d9",
+  "theme_color": "#d9d9d9",
   "orientation": "portrait-primary",
   "icons": [
     {
