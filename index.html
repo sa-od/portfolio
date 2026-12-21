@@ -10,35 +10,10 @@
 
       gtag('config', 'G-K4M9CYLHH6');
     </script>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <!-- =====================================================================
-         PALETTE — edit these three values to reskin the entire site.
-         Every colour below flows from them: CSS, inline styles, the block cursor, the scroll dots, and the browser
-          theme-color.
-
-         One thing lives outside this file: manifest.json needs the same two
-         values mirrored into "background_color" (= --bg) and
-         "theme_color" (= --accent) for the PWA install UI.
-         ===================================================================== -->
-    <style>
-      :root {
-        --bg: #294075;      /* page background */
-        --accent: #fdeea8;  /* links, link hover inherits via --ink */
-        --tint: #fdeea8;    /* link underlines, inactive dots, selection */
-        --cube: #fdeea8;    /* block cursor, scroll progress */
-
-        /* text neutrals - brightest to dimmest (dark-bg two-tone cream) */
-        --ink: #fdeea8;      /* headings, link hover */
-        --body: #fdeea8;     /* body copy */
-        --body-alt: #fdeea8; /* sub-headings */
-        --muted: #bcb17f;    /* secondary text */
-        --faint: #bcb17f;    /* meta text */
-      }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
     <!-- Primary Meta Tags -->
     <title>Sahood | Software Developer</title>
@@ -88,8 +63,8 @@
     />
 
     <!-- Additional SEO Meta Tags -->
-    <meta name="theme-color" id="meta-theme" />
-    <meta name="msapplication-TileColor" id="meta-tile" />
+    <meta name="theme-color" content="#14213f" />
+    <meta name="msapplication-TileColor" content="#ffd21f" />
     <meta name="apple-mobile-web-app-title" content="Sahood Portfolio" />
 
     <!-- Canonical URL -->
@@ -138,317 +113,137 @@
       }
     </script>
 
-    <script>
-      // Paint the browser chrome from the palette above, so the
-      // values in :root stay the only place colours are declared.
-      // (The favicon is now a static ./favicon.svg file so search
-      // engines can pick it up for listings.)
-      (function () {
-        var css = getComputedStyle(document.documentElement);
-        var bg = css.getPropertyValue('--bg').trim();
-        var accent = css.getPropertyValue('--accent').trim();
-        var theme = document.getElementById('meta-theme');
-        if (theme) theme.content = bg;
-        var tile = document.getElementById('meta-tile');
-        if (tile) tile.content = accent;
-      })();
-    </script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Petrona:ital,wght@0,100..900;1,100..900&family=Victor+Mono:ital,wght@0,100..700;1,100..700&display=swap"
-      rel="stylesheet"
-    />
-
-    <script src="./support.js"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Imperial+Script&display=swap" rel="stylesheet" />
+    <style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--ink:#14213f;--petal:#ffd21f;--leaf:#153a22;--sky:#eef3f7;--pale:#e9f3df;--gutter:clamp(20px,5vw,80px)}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 19px/1.55 "Familjen Grotesk",system-ui,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h2,h3{line-height:1.02;letter-spacing:-.025em;text-wrap:balance}p{text-wrap:pretty}
+img{display:block;max-width:100%}a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section,footer{padding-left:var(--gutter);padding-right:var(--gutter)}
+/* hero */
+.hero{display:flex;flex-direction:column;height:100svh;min-height:620px}
+.field{position:relative;flex:1;min-height:0;overflow:hidden;text-align:center}
+.field img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.name{position:relative;font:400 clamp(128px,min(23vw,27svh),280px)/1 "Imperial Script",cursive;padding-top:1svh;white-space:nowrap}
+.role{position:relative;font-size:clamp(20px,2vw,28px);font-weight:600}
+.band{background:var(--petal);display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:16px var(--gutter)}
+.band p{font-size:clamp(19px,1.9vw,27px);line-height:1.45;max-width:42em}
+.cta{flex:none;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:40px}
+.cta:hover{background:var(--leaf)}
+h2{font-size:clamp(48px,7vw,112px);font-weight:700;margin-bottom:clamp(40px,6vw,80px)}
+h3{font-size:clamp(36px,4vw,58px);font-weight:700;margin-bottom:12px}
+.role-row p.tag{display:inline-block;background:var(--petal);color:var(--ink);font-weight:600;font-size:16px;padding:4px 14px;border-radius:40px;margin-bottom:14px}
+/* experience */
+.work{background:var(--leaf);color:var(--pale);padding-top:clamp(72px,10vw,144px);padding-bottom:clamp(72px,10vw,144px)}
+.role-row{display:grid;grid-template-columns:5fr 7fr;gap:32px clamp(32px,5vw,72px);align-items:center}
+.role-row p{max-width:28em}
+.role-row+.role-row{margin-top:clamp(72px,9vw,128px)}
+.role-row.flip>div{order:2}.role-row.flip>.shot{order:1}
+.role-row.flip{grid-template-columns:7fr 5fr}
+.stem{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
+.stem li{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-weight:600;font-size:16px;line-height:1.25}
+.stem svg{max-width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.stem svg{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes grow{from{transform:scale(.55)}}}}
+.shot{display:block;border-radius:14px;overflow:hidden;background:#fff}
+.shot img{width:100%;height:auto;aspect-ratio:16/8.7;object-fit:cover;object-position:top;transition:transform .5s ease}.shot:hover img{transform:scale(1.03)}
+/* projects */
+.projects{padding-top:clamp(72px,10vw,144px);padding-bottom:clamp(72px,10vw,144px)}
+.hound{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,72px)}
+.hound h3{font-size:clamp(48px,7vw,112px)}
+.hound p{font-size:clamp(19px,1.6vw,23px);line-height:1.45;max-width:28em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:clamp(56px,7vw,104px)}
+.pair h3{margin-top:28px}.pair article:nth-child(2){margin-top:clamp(0px,7vw,104px)}
+.pair .shot{box-shadow:0 18px 40px rgba(20,33,63,.14)}
+/* contact */
+.contact{padding:0;display:grid;grid-template-columns:5fr 7fr;height:100svh;min-height:560px;background:var(--petal)}
+.contact>img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 38%}
+.contact>div{align-self:center;padding:48px var(--gutter)}
+.mail{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-size:clamp(36px,4vw,58px);font-weight:700;padding:14px 44px;border-radius:80px}
+.mail:hover{background:var(--leaf)}
+.links{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px;font-size:23px;font-weight:600}
+footer{background:var(--ink);color:#fff;padding-top:28px;padding-bottom:28px;font-size:16px}
+@media(max-width:860px){
+ .band{flex-direction:column;align-items:flex-start}
+ .role-row,.role-row.flip,.pair,.contact{grid-template-columns:1fr}
+ .role-row.flip>div{order:0}.role-row.flip>.shot{order:1}
+ .contact{height:auto;min-height:0}
+ .contact>img{height:46svh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .name{animation:write 1.6s cubic-bezier(.45,.05,.25,1) both}
+ @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+}
+    </style>
   </head>
   <body>
-    <x-dc>
-      <helmet>
-        <style>
-          html {
-            -webkit-text-size-adjust: 100%;
-          }
-          body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--body);
-            font-family: "Petrona", ui-serif, Georgia, serif;
-            font-synthesis: none;
-          }
-          a {
-            color: var(--body);
-            text-decoration: none;
-          }
-          a:hover {
-            color: var(--accent);
-          }
-          html {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-          }
-          html::-webkit-scrollbar,
-          body::-webkit-scrollbar {
-            width: 0;
-            height: 0;
-            display: none;
-          }
-          ::selection {
-            background: var(--tint);
-            color: var(--accent);
-          }
-          @media (hover: hover) and (pointer: fine) {
-            html,
-            body,
-            a,
-            button,
-            input,
-            textarea,
-            select,
-            [role="button"],
-            * {
-              cursor: none !important;
-            }
-          }
-          /* layout */
-          main { max-width: 960px; margin: 0 auto; padding: 9vh 32px 12vh; box-sizing: border-box; }
-          .name { margin: 0; font-family: "Imperial Script", "Snell Roundhand", cursive; font-weight: 400;
-                  font-size: clamp(124px, 27vw, 280px); line-height: 1; color: var(--ink); white-space: nowrap; }
-          .role { margin: 0 0 56px; font-style: italic; font-size: 22px; color: var(--muted); }
-          .intro { margin: 0 0 96px; max-width: 24em; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.35;
-                   letter-spacing: -0.01em; text-wrap: pretty; }
-          .block { display: grid; grid-template-columns: 220px 1fr; gap: 24px 32px; padding: 56px 0;
-                   border-top: 1px solid rgba(253, 238, 168, 0.28); }
-          .block h2 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400; font-style: italic; color: var(--ink); }
-          .entries { display: flex; flex-direction: column; gap: 44px; }
-          .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 0 8px;
-                   font-size: 26px; line-height: 1.25; font-weight: 650; }
-          .title a, .links a { border-bottom: 1px solid rgba(253, 238, 168, 0.4); transition: border-color 160ms; }
-          .title a:hover, .links a:hover { border-bottom-color: var(--ink); }
-          .meta { font: 400 14px "Victor Mono", ui-monospace, monospace; color: var(--faint); }
-          .entries p { margin: 0; max-width: 32em; font-size: 19px; line-height: 1.55; text-wrap: pretty; }
-          .entries p.path { margin-bottom: 6px; font-style: italic; color: var(--muted); }
-          .links { display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: 26px; }
-          footer { padding-top: 40px; font-size: 14px; color: var(--faint); }
-          @media (max-width: 720px) {
-            main { padding: 6vh 24px 10vh; }
-            .intro { margin-bottom: 64px; }
-            .block { grid-template-columns: 1fr; padding: 44px 0; }
-          }
-          @media (prefers-reduced-motion: no-preference) {
-            .name, .role, .intro { animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-            .role { animation-delay: 120ms; }
-            .intro { animation-delay: 220ms; }
-            @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-          }
-        </style>
-      </helmet>
-      <div
-        ref="{{ cursorRef }}"
-        aria-hidden="true"
-        style="
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 12px;
-          height: 12px;
-          background: var(--cube);
-          pointer-events: none;
-          z-index: 2147483647;
-          opacity: 0;
-          transform: translate3d(-100px, -100px, 0);
-          transition:
-            opacity 160ms linear,
-            background-color 160ms ease;
-        "
-      ></div>
-      <div
-        ref="{{ trailRef }}"
-        aria-hidden="true"
-        style="
-          position: fixed;
-          right: 22px;
-          top: 50%;
-          transform: translateY(-50%);
-          display: flex;
-          flex-direction: column;
-          gap: 5px;
-          z-index: 20;
-          pointer-events: none;
-        "
-      >
-        <sc-for list="{{ trail }}" as="i" hint-placeholder-count="26">
-          <span
-            data-trail=""
-            style="width: 6px; height: 6px; background: var(--tint)"
-          ></span>
-        </sc-for>
-      </div>
-      <main>
-        <header>
-          <h1 class="name">Sahood</h1>
+    <main>
+      <header class="hero">
+        <div class="field">
+          <img src="./images/web/field.jpg" width="1041" height="2200" fetchpriority="high" alt="Sahood standing in a field of sunflowers">
+          <h1 class="name" aria-label="Sahood, software developer and CTO">Sahood</h1>
           <p class="role">Software developer &amp; CTO</p>
-        </header>
+        </div>
+        <div class="band">
+          <p>I build things — mostly B2B tools and clean user flows. Lately I've been pulled into AI agents, figuring out how they actually fit into real products.</p>
+          <a class="cta" data-cta href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sahoodhkr@gmail.com" target="_blank" rel="noopener">Email me</a>
+        </div>
+      </header>
 
-        <p class="intro">I build things — mostly B2B tools and clean user flows. Lately I've been pulled into AI agents, figuring out how they actually fit into real products.</p>
-
-        <section class="block">
-          <h2>Experience</h2>
-          <div class="entries">
-            <article>
-              <h3 class="title"><a href="https://appsfinal.com/" target="_blank" rel="noopener">Final Apps</a> <span class="meta">~3.5 years</span></h3>
-              <p class="path">Junior Developer → Senior Developer → CTO</p>
-              <p>Built and shipped 6+ Shopify apps, including two Built for Shopify certified.</p>
-            </article>
-            <article>
-              <h3 class="title"><a href="https://checkout-ninja.com/" target="_blank" rel="noopener">Checkout Ninja</a> <span class="meta">Current</span></h3>
-              <p>Building checkout tooling for Shopify merchants.</p>
-            </article>
+      <section class="work">
+        <h2>Experience</h2>
+        <article class="role-row">
+          <div>
+            <h3><a href="https://appsfinal.com/" target="_blank" rel="noopener">Final Apps</a></h3>
+            <p class="tag">~3.5 years</p>
+            <p>Built and shipped 6+ Shopify apps, including two Built for Shopify certified.</p>
+            <ol class="stem"><li><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><path d="M60 44 C54 84 66 80 60 120" stroke="#7fb24a" stroke-width="6" fill="none"/><path d="M60 86c-14-22-36-20-44-12c10 16 28 20 44 12z M61 62c12-22 34-22 44-14c-9 17-28 22-44 14z" fill="#7fb24a"/><ellipse cx="60" cy="44" rx="15" ry="19" fill="#7fb24a"/><path d="M60 14c9 8 9 16 0 22c-9-6-9-14 0-22z" fill="#ffd21f"/></svg><span>Junior Developer</span></li><li><svg viewBox="0 0 120 170" width="120" height="170" aria-hidden="true"><path d="M60 44 C54 84 66 130 60 170" stroke="#7fb24a" stroke-width="6" fill="none"/><path d="M60 136c-14-22-36-20-44-12c10 16 28 20 44 12z M61 112c12-22 34-22 44-14c-9 17-28 22-44 14z" fill="#7fb24a"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(0.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(36.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(72.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(108.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(144.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(180.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(216.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(252.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(288.0 60 44)"/><ellipse cx="60" cy="22.4" rx="7" ry="15.0" fill="#ffd21f" transform="rotate(324.0 60 44)"/><circle cx="60" cy="44" r="13" fill="#6b4318"/></svg><span>Senior Developer</span></li><li><svg viewBox="0 0 120 230" width="120" height="230" aria-hidden="true"><path d="M60 44 C54 84 66 190 60 230" stroke="#7fb24a" stroke-width="6" fill="none"/><path d="M60 196c-14-22-36-20-44-12c10 16 28 20 44 12z M61 172c12-22 34-22 44-14c-9 17-28 22-44 14z" fill="#7fb24a"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(0.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(22.5 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(45.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(67.5 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(90.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(112.5 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(135.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(157.5 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(180.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(202.5 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(225.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(247.5 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(270.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(292.5 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(315.0 60 44)"/><ellipse cx="60" cy="12.3" rx="8" ry="22.0" fill="#f4a900" transform="rotate(337.5 60 44)"/><g transform="rotate(11 60 44)"><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(0.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(22.5 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(45.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(67.5 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(90.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(112.5 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(135.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(157.5 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(180.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(202.5 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(225.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(247.5 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(270.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(292.5 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(315.0 60 44)"/><ellipse cx="60" cy="15.9" rx="8" ry="19.5" fill="#ffd21f" transform="rotate(337.5 60 44)"/></g><circle cx="60" cy="44" r="20" fill="#6b4318"/></svg><span>CTO</span></li></ol>
           </div>
-        </section>
-
-        <section class="block">
-          <h2>Projects</h2>
-          <div class="entries">
-            <article>
-              <h3 class="title"><a href="https://shop-hound.vercel.app/" target="_blank" rel="noopener">Shophound</a></h3>
-              <p>An AI copilot that gives Shopify merchants competitive intelligence on their market — built with Mastra, selected for Round 2 of the HiDevs × Mastra hackathon.</p>
-            </article>
-            <article>
-              <h3 class="title"><a href="https://www.leadsfolio.app/" target="_blank" rel="noopener">LeadsFolio</a></h3>
-              <p>A CRM built for vehicle insurance agents. No database lock-in — all data lives in the user's own Google Sheet.</p>
-            </article>
-            <article>
-              <h3 class="title"><a href="https://www.shoplune.in/" target="_blank" rel="noopener">Shoplune</a></h3>
-              <p>A perfume brand site, designed and built almost entirely with AI.</p>
-            </article>
+          <a class="shot" href="https://appsfinal.com/" target="_blank" rel="noopener"><img src="./images/web/finalapps.jpg" width="1280" height="800" loading="lazy" alt="Final Apps website"></a>
+        </article>
+        <article class="role-row flip">
+          <div>
+            <h3><a href="https://checkout-ninja.com/" target="_blank" rel="noopener">Checkout Ninja</a></h3>
+            <p class="tag">Current</p>
+            <p>Building checkout tooling for Shopify merchants.</p>
           </div>
-        </section>
+          <a class="shot" href="https://checkout-ninja.com/" target="_blank" rel="noopener"><img src="./images/web/ninja.jpg" width="1280" height="800" loading="lazy" alt="Checkout Ninja website"></a>
+        </article>
+      </section>
 
-        <section class="block">
+      <section class="projects">
+        <h2>Projects</h2>
+        <article class="hound">
+          <h3><a href="https://shop-hound.vercel.app/" target="_blank" rel="noopener">Shophound</a></h3>
+          <p>An AI copilot that gives Shopify merchants competitive intelligence on their market — built with Mastra, selected for Round 2 of the HiDevs × Mastra hackathon.</p>
+        </article>
+        <div class="pair">
+          <article>
+            <a class="shot" href="https://www.leadsfolio.app/" target="_blank" rel="noopener"><img src="./images/web/leadsfolio.jpg" width="1280" height="800" loading="lazy" alt="LeadsFolio website"></a>
+            <h3><a href="https://www.leadsfolio.app/" target="_blank" rel="noopener">LeadsFolio</a></h3>
+            <p>A CRM built for vehicle insurance agents. No database lock-in — all data lives in the user's own Google Sheet.</p>
+          </article>
+          <article>
+            <a class="shot" href="https://www.shoplune.in/" target="_blank" rel="noopener"><img src="./images/web/shoplune.jpg" width="1280" height="800" loading="lazy" alt="Shoplune website"></a>
+            <h3><a href="https://www.shoplune.in/" target="_blank" rel="noopener">Shoplune</a></h3>
+            <p>A perfume brand site, designed and built almost entirely with AI.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact">
+        <img src="./images/web/garden.jpg" width="734" height="1600" loading="lazy" alt="Sahood in a striped shirt in front of a flowering bush">
+        <div>
           <h2>Contact</h2>
-          <nav class="links">
-            <a href="https://www.linkedin.com/in/sa-od" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/sa-od" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://x.com/SahoodCv" target="_blank" rel="noopener">Twitter</a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sahoodhkr@gmail.com" target="_blank" rel="noopener">Email</a>
-          </nav>
-        </section>
-
-        <footer>© 2026 Sahood — Software developer CV &amp; portfolio.</footer>
-      </main>
-    </x-dc>
-    <script type="text/x-dc" data-dc-script>
-      class Component extends DCLogic {
-        cursorRef = React.createRef();
-        trailRef = React.createRef();
-
-        // Single source of truth: the :root custom properties in <head>.
-        palette() {
-          if (!this._pal) {
-            const css = getComputedStyle(document.documentElement);
-            this._pal = {
-              accent: css.getPropertyValue('--accent').trim(),
-              tint: css.getPropertyValue('--tint').trim(),
-              cube: css.getPropertyValue('--cube').trim() ||
-                css.getPropertyValue('--accent').trim(),
-            };
-          }
-          return this._pal;
-        }
-
-        updateTrail() {
-          const wrap = this.trailRef.current;
-          if (!wrap) return;
-          const small = window.innerWidth < 780;
-          wrap.style.display = 'flex';
-          wrap.style.right = small ? '10px' : '22px';
-          wrap.style.gap = small ? '4px' : '5px';
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-          const blocks = wrap.querySelectorAll('[data-trail]');
-          const n = blocks.length;
-          const pal = this.palette();
-          for (let i = 0; i < n; i++) {
-            const f = Math.min(1, Math.max(0, p * n - i));
-            const b = blocks[i];
-            b.style.width = small ? '4px' : '6px';
-            b.style.height = small ? '4px' : '6px';
-            b.style.background = f > 0 ? pal.cube : pal.tint;
-            b.style.opacity = f > 0 ? (0.25 + f * 0.75).toFixed(3) : '1';
-          }
-        }
-
-        componentDidMount() {
-          this._onResize = () => { this.updateTrail(); };
-          window.addEventListener('resize', this._onResize);
-          this._onScroll = () => {
-            if (this._sraf) return;
-            this._sraf = requestAnimationFrame(() => { this._sraf = null; this.updateTrail(); });
-          };
-          window.addEventListener('scroll', this._onScroll, { passive: true });
-          this.updateTrail();
-
-          const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-          if (!fine) return;
-          const el = this.cursorRef.current;
-          if (!el) return;
-          document.body.classList.add('blockcursor');
-          const pal = this.palette();
-
-          let tx = -100, ty = -100, x = -100, y = -100, scale = 1, cur = 1, raf;
-          const size = 12;
-
-          const onMove = (e) => {
-            tx = e.clientX; ty = e.clientY;
-            el.style.opacity = '1';
-            const t = e.target;
-            const interactive = t && t.closest && t.closest('a, button, [role="button"]');
-            scale = interactive ? 1.35 : 1;
-            el.style.background = pal.cube;
-          };
-          const onLeave = () => { el.style.opacity = '0'; };
-          const onDown = () => { scale = 0.8; };
-          const onUp = () => { scale = 1; };
-
-          const tick = () => {
-            x += (tx - x) * 0.3;
-            y += (ty - y) * 0.3;
-            cur += (scale - cur) * 0.2;
-            el.style.transform = 'translate3d(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px,0) scale(' + cur + ')';
-            raf = requestAnimationFrame(tick);
-          };
-          raf = requestAnimationFrame(tick);
-
-          window.addEventListener('mousemove', onMove, { passive: true });
-          window.addEventListener('mouseout', onLeave);
-          window.addEventListener('mousedown', onDown);
-          window.addEventListener('mouseup', onUp);
-          this._cleanup = () => {
-            cancelAnimationFrame(raf);
-            window.removeEventListener('mousemove', onMove);
-            window.removeEventListener('mouseout', onLeave);
-            window.removeEventListener('mousedown', onDown);
-            window.removeEventListener('mouseup', onUp);
-            document.body.classList.remove('blockcursor');
-          };
-        }
-
-        componentWillUnmount() {
-          if (this._cleanup) this._cleanup();
-          window.removeEventListener('resize', this._onResize);
-          window.removeEventListener('scroll', this._onScroll);
-        }
-
-        renderVals() {
-          return {
-            cursorRef: this.cursorRef,
-            trailRef: this.trailRef,
-            trail: Array.from({ length: 26 }, (_, i) => i)
-          };
-        }
-      }
-    </script>
+          <a class=mail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sahoodhkr@gmail.com" target="_blank" rel="noopener">Email</a>
+          <ul class="links"><li><a href="https://www.linkedin.com/in/sa-od" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/sa-od" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://x.com/SahoodCv" target="_blank" rel="noopener">Twitter</a></li></ul>
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 Sahood — Software developer CV &amp; portfolio.</footer>
   </body>
 </html>
